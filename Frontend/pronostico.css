@@ -1,0 +1,256 @@
+:root {
+  --naranja: #e8732a;
+  --naranja-oscuro: #c85d19;
+  --gris: #4a4a4a;
+  --fondo: #f6f4f2;
+  --texto: #2b2b2b;
+  --texto-suave: #6b6b6b;
+  --blanco: #ffffff;
+  --ok: #2f7d4f;
+  --medio: #a86400;
+  --alerta: #b3261e;
+  --ancho-menu: 70px;           /* barra de iconos contraida */
+  --ancho-menu-abierto: 230px;  /* barra desplegada */
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+
+.app { min-height: 100vh; }
+
+/* ============================================================
+   MENU LATERAL DE ICONOS (copiado de dashboard.css)
+   ============================================================ */
+.menu-iconos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--ancho-menu);
+  height: 100%;
+  background: var(--gris);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 16px 12px;
+  gap: 6px;
+  z-index: 1000;
+  overflow: hidden;
+  transition: width 0.25s ease;
+}
+
+.menu-iconos.expandido { width: var(--ancho-menu-abierto); }
+
+/* Boton para desplegar / contraer */
+.boton-desplegar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: none;
+  color: var(--blanco);
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+.boton-desplegar:hover { background: var(--naranja); }
+
+/* Cada opcion del menu */
+.icono-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 46px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--blanco);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.icono-item:hover { background: var(--naranja); }
+.icono-item.activo { background: var(--naranja); }
+
+/* Iconos */
+.icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.menu-iconos .icono img {
+  width: 24px;
+  height: 24px;
+  max-width: 24px;
+  max-height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Menu contraido: la etiqueta es un tooltip */
+.menu-iconos:not(.expandido) .icono-item .etiqueta {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--gris);
+  color: var(--blanco);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+}
+
+.menu-iconos:not(.expandido) .icono-item .etiqueta::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 5px 5px 5px 0;
+  border-style: solid;
+  border-color: transparent var(--gris) transparent transparent;
+}
+
+.menu-iconos:not(.expandido) .icono-item:hover .etiqueta { opacity: 1; }
+.menu-iconos:not(.expandido) .boton-desplegar .etiqueta { display: none; }
+
+/* Menu expandido: la etiqueta se ve junto al icono */
+.menu-iconos.expandido .etiqueta { font-size: 14px; white-space: nowrap; }
+
+/* Cerrar sesion hasta abajo */
+.icono-salir { margin-top: auto; background: rgba(255, 255, 255, 0.1); }
+.icono-salir:hover { background: var(--naranja-oscuro); }
+
+/* ============================================================
+   CONTENIDO (se recorre segun el ancho del menu)
+   ============================================================ */
+.principal {
+  margin-left: var(--ancho-menu);
+  min-width: 0;
+  transition: margin-left 0.25s ease;
+}
+.menu-iconos.expandido ~ .principal { margin-left: var(--ancho-menu-abierto); }
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  background: var(--blanco);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.volver {
+  background: #f1f1f1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.volver:hover { background: #e7e7e7; }
+
+.titulo { margin: 0; font-size: 20px; font-weight: 700; color: var(--naranja); }
+
+.actualizado { margin-left: auto; font-size: 13px; color: var(--texto-suave); }
+
+.contenido {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 3vw, 40px) 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Aviso de lluvia */
+.aviso {
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--blanco);
+  border-left: 6px solid var(--texto-suave);
+  font-weight: 500;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+.aviso[data-nivel="bajo"]  { border-color: var(--ok); }
+.aviso[data-nivel="medio"] { border-color: var(--medio); }
+.aviso[data-nivel="alto"]  { border-color: var(--alerta); background: #fdeceb; color: #6e1410; }
+.aviso[data-nivel="error"] { border-color: var(--alerta); }
+
+/* Paneles */
+.panel {
+  background: var(--blanco);
+  border-radius: 20px;
+  padding: 22px 24px 24px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid #ebe8e5;
+}
+
+/* Tabla por hora */
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+thead th {
+  background: var(--naranja);
+  color: var(--blanco);
+  text-align: left;
+  font-weight: 600;
+  padding: 12px 10px;
+}
+thead th:first-child { border-radius: 10px 0 0 10px; padding-left: 10px; }
+thead th:last-child  { border-radius: 0 10px 10px 0; }
+
+tbody td { padding: 13px 10px; border-bottom: 1px solid #eeebe8; }
+tbody td:nth-child(2) { font-size: 18px; }
+td.riesgo { color: var(--alerta); font-weight: 600; }
+
+/* Proximos dias */
+.dias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.dia {
+  background: #f1f1f1;
+  border-left: 4px solid var(--naranja);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dia-nombre { font-size: 12.5px; color: var(--texto-suave); text-transform: capitalize; }
+.dia-temp { font-size: 22px; font-weight: 700; }
+.dia-extra { font-size: 13px; color: var(--texto-suave); }
+
+@media (max-width: 700px) {
+  .actualizado { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -19,6 +19,8 @@
    - #indicador-sistema es el circulo de estado (verde = activo).
    - El boton #modo-manual activa/desactiva el control manual; en
      dashboard.js hay un comentario de donde conectar el fetch.
+   - js/dashboard-datos.js ya llena: nombre, temperatura, humedad,
+     icono del clima, dia y hora, y cierra la sesion.
 ============================================================
 -->
 <html lang="es">
@@ -49,79 +51,74 @@
             <span class="etiqueta">Menu</span>
         </button>
 
-        
-	<a href="dashboard.html" class="icono-item activo">
-    	    <span class="icono">
-            <img src="img/INICIO.png" alt="Inicio">
-    	    </span>
-    	    <span class="etiqueta">Inicio</span>
+        <a href="dashboard.html" class="icono-item activo">
+            <span class="icono">
+                <img src="img/INICIO.png" alt="Inicio">
+            </span>
+            <span class="etiqueta">Inicio</span>
         </a>
-
 
         <a href="usuario.html" class="icono-item">
             <span class="icono">
-	    <img src="img/USUARIO.png" alt="Usuario">	
-	    </span>
+                <img src="img/USUARIO.png" alt="Usuario">
+            </span>
             <span class="etiqueta">Usuario</span>
         </a>
 
         <a href="pronostico.html" class="icono-item">
             <span class="icono">
-            <img src="img/PRONOSTICO.png" alt="Pronostico">
-	    </span>
+                <img src="img/PRONOSTICO.png" alt="Pronostico">
+            </span>
             <span class="etiqueta">Pronostico</span>
         </a>
 
         <a href="reporte.html" class="icono-item">
             <span class="icono">
-	    <img src="img/REPORTE.png" alt="Reporte">
-	    </span>
+                <img src="img/REPORTE.png" alt="Reporte">
+            </span>
             <span class="etiqueta">Reporte (Datos)</span>
         </a>
 
         <a href="controles.html" class="icono-item">
             <span class="icono">
-            <img src="img/CONTROLES.png" alt="Controles">
-	    </span>
+                <img src="img/CONTROLES.png" alt="Controles">
+            </span>
             <span class="etiqueta">Controles</span>
         </a>
 
         <a href="configuracion.html" class="icono-item">
             <span class="icono">
-            <img src="img/CONFIGURACION.png" alt="Configuracion">
-	    </span>
+                <img src="img/CONFIGURACION.png" alt="Configuracion">
+            </span>
             <span class="etiqueta">Configuracion</span>
         </a>
 
         <a href="ayuda.html" class="icono-item">
-           <span class="icono">
-            <img src="img/AYUDA.png" alt="Ayuda">
-	    </span>
+            <span class="icono">
+                <img src="img/AYUDA.png" alt="Ayuda">
+            </span>
             <span class="etiqueta">Ayuda</span>
         </a>
 
-
         <a href="dispositivo.html" class="icono-item">
             <span class="icono">
-            <img src="img/M_DISPOSITIVO.png" alt="Dispositivo">
-	    </span>
+                <img src="img/M_DISPOSITIVO.png" alt="Dispositivo">
+            </span>
             <span class="etiqueta">Dispositivo</span>
         </a>
 
-
         <a href="actualizaciones.html" class="icono-item">
-           <span class="icono">
-            <img src="img/ACTUALIZACIONES.png" alt="Actualizaciones">
-	    </span>
+            <span class="icono">
+                <img src="img/ACTUALIZACIONES.png" alt="Actualizaciones">
+            </span>
             <span class="etiqueta">Actualizaciones</span>
         </a>
-
 
         <!-- Cerrar sesion (hasta abajo) -->
         <a href="login.html" class="icono-item icono-salir">
             <span class="icono">
-            <img src="img/CERRAR_SESION.png" alt="Cerrar">
-	    </span>
+                <img src="img/CERRAR_SESION.png" alt="Cerrar">
+            </span>
             <span class="etiqueta">Cerrar</span>
         </a>
 
@@ -227,5 +224,6 @@
 
     <script src="js/menu.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/dashboard-datos.js"></script>
 </body>
 </html>

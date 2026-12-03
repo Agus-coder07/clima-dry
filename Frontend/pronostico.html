@@ -1,21 +1,17 @@
 <!DOCTYPE html>
-<!--
-============================================================
-  SUBPAGINA: PRONOSTICO (solo diseno)
-  Pronostico por hora y por dia. Filas/valores vacios.
-  PARA EL BACKEND: rellena #lista-pronostico y #pron-dias.
-============================================================
--->
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AXIS - Pronostico</title>
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/subpaginas.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AXIS - Pronóstico</title>
+  <link rel="stylesheet" href="/css/pronostico.css">
 </head>
 <body>
+  <div class="app">
 
+    <!-- ========================================================
+         MENU LATERAL (copia exacta del dashboard.html)
+         ======================================================== -->
     <aside class="menu-iconos" id="menu-iconos">
 
         <!-- BOTON PARA DESPLEGAR / CONTRAER LA BARRA -->
@@ -24,121 +20,120 @@
             <span class="etiqueta">Menu</span>
         </button>
 
-        
-	<a href="dashboard.html" class="icono-item activo">
-    	    <span class="icono">
-            <img src="img/INICIO.png" alt="Inicio">
-    	    </span>
-    	    <span class="etiqueta">Inicio</span>
+        <a href="dashboard.html" class="icono-item">
+            <span class="icono">
+                <img src="img/INICIO.png" alt="Inicio">
+            </span>
+            <span class="etiqueta">Inicio</span>
         </a>
-
 
         <a href="usuario.html" class="icono-item">
             <span class="icono">
-	    <img src="img/USUARIO.png" alt="Usuario">	
-	    </span>
+                <img src="img/USUARIO.png" alt="Usuario">
+            </span>
             <span class="etiqueta">Usuario</span>
         </a>
 
-        <a href="pronostico.html" class="icono-item">
+        <a href="pronostico.html" class="icono-item activo">
             <span class="icono">
-            <img src="img/PRONOSTICO.png" alt="Pronostico">
-	    </span>
+                <img src="img/PRONOSTICO.png" alt="Pronostico">
+            </span>
             <span class="etiqueta">Pronostico</span>
         </a>
 
         <a href="reporte.html" class="icono-item">
             <span class="icono">
-	    <img src="img/REPORTE.png" alt="Reporte">
-	    </span>
+                <img src="img/REPORTE.png" alt="Reporte">
+            </span>
             <span class="etiqueta">Reporte (Datos)</span>
         </a>
 
         <a href="controles.html" class="icono-item">
             <span class="icono">
-            <img src="img/CONTROLES.png" alt="Controles">
-	    </span>
+                <img src="img/CONTROLES.png" alt="Controles">
+            </span>
             <span class="etiqueta">Controles</span>
         </a>
 
         <a href="configuracion.html" class="icono-item">
             <span class="icono">
-            <img src="img/CONFIGURACION.png" alt="Configuracion">
-	    </span>
+                <img src="img/CONFIGURACION.png" alt="Configuracion">
+            </span>
             <span class="etiqueta">Configuracion</span>
         </a>
 
         <a href="ayuda.html" class="icono-item">
-           <span class="icono">
-            <img src="img/AYUDA.png" alt="Ayuda">
-	    </span>
+            <span class="icono">
+                <img src="img/AYUDA.png" alt="Ayuda">
+            </span>
             <span class="etiqueta">Ayuda</span>
         </a>
 
-
         <a href="dispositivo.html" class="icono-item">
             <span class="icono">
-            <img src="img/M_DISPOSITIVO.png" alt="Dispositivo">
-	    </span>
+                <img src="img/M_DISPOSITIVO.png" alt="Dispositivo">
+            </span>
             <span class="etiqueta">Dispositivo</span>
         </a>
 
-
         <a href="actualizaciones.html" class="icono-item">
-           <span class="icono">
-            <img src="img/ACTUALIZACIONES.png" alt="Actualizaciones">
-	    </span>
+            <span class="icono">
+                <img src="img/ACTUALIZACIONES.png" alt="Actualizaciones">
+            </span>
             <span class="etiqueta">Actualizaciones</span>
         </a>
 
-
         <!-- Cerrar sesion (hasta abajo) -->
-        <a href="login.html" class="icono-item icono-salir">
+        <a href="login.html" class="icono-item icono-salir" id="btn-salir">
             <span class="icono">
-            <img src="img/CERRAR_SESION.png" alt="Cerrar">
-	    </span>
+                <img src="img/CERRAR_SESION.png" alt="Cerrar">
+            </span>
             <span class="etiqueta">Cerrar</span>
         </a>
 
     </aside>
 
-    <div class="contenido">
-        <header class="sub-cabecera">
-            <a href="dashboard.html" class="boton-volver">&#8592; Volver</a>
-            <h1 class="sub-titulo"><span class="sub-icono-titulo">&#127780;</span>Pronostico</h1>
-        </header>
+    <!-- CONTENIDO (sin cambios) -->
+    <div class="principal">
+      <header class="barra">
+        <a class="volver" href="/dashboard.html">← Volver</a>
+        <h1 class="titulo"><span aria-hidden="true">⛅</span> Pronóstico</h1>
+        <span class="actualizado" id="actualizado" aria-live="polite"></span>
+      </header>
 
-        <main class="sub-cuerpo">
+      <main class="contenido">
+        <div class="aviso" id="aviso" data-nivel="cargando" role="status">Consultando el clima…</div>
 
-            <!-- Pronostico por hora -->
-            <section class="seccion">
-                <h2 class="seccion-titulo">Por hora</h2>
-                <table class="tabla">
-                    <thead>
-                        <tr><th>Hora</th><th>Clima</th><th>Temperatura</th><th>Humedad</th></tr>
-                    </thead>
-                    <!-- El backend genera estas filas (aqui van vacias de ejemplo) -->
-                    <tbody id="lista-pronostico">
-                        <tr><td>--:--</td><td>&#9728;</td><td>--&deg;C</td><td>--%</td></tr>
-                        <tr><td>--:--</td><td>&#9925;</td><td>--&deg;C</td><td>--%</td></tr>
-                        <tr><td>--:--</td><td>&#9729;</td><td>--&deg;C</td><td>--%</td></tr>
-                        <tr><td>--:--</td><td>&#9728;</td><td>--&deg;C</td><td>--%</td></tr>
-                    </tbody>
-                </table>
-            </section>
+        <section class="panel">
+          <h2>Por hora</h2>
+          <div class="tabla-contenedor">
+            <table>
+              <thead>
+                <tr><th>Hora</th><th>Clima</th><th>Temperatura</th><th>Humedad</th></tr>
+              </thead>
+              <tbody id="tabla-horas">
+                <tr><td>--:--</td><td>☀️</td><td>--°C</td><td>--%</td></tr>
+                <tr><td>--:--</td><td>⛅</td><td>--°C</td><td>--%</td></tr>
+                <tr><td>--:--</td><td>☁️</td><td>--°C</td><td>--%</td></tr>
+                <tr><td>--:--</td><td>☀️</td><td>--°C</td><td>--%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-            <!-- Pronostico por dia -->
-            <section class="seccion">
-                <h2 class="seccion-titulo">Proximos dias</h2>
-                <div class="rejilla" id="pron-dias">
-                    <div class="mini"><p class="mini-etiqueta">-- (dia)</p><p class="mini-valor">&#9728; --&deg;C</p></div>
-                    <div class="mini"><p class="mini-etiqueta">-- (dia)</p><p class="mini-valor">&#9925; --&deg;C</p></div>
-                    <div class="mini"><p class="mini-etiqueta">-- (dia)</p><p class="mini-valor">&#9729; --&deg;C</p></div>
-                </div>
-            </section>
-        </main>
+        <section class="panel">
+          <h2>Próximos días</h2>
+          <div class="dias" id="dias">
+            <article class="dia"><span class="dia-nombre">-- (día)</span><span class="dia-temp">☀️ --°C</span></article>
+            <article class="dia"><span class="dia-nombre">-- (día)</span><span class="dia-temp">⛅ --°C</span></article>
+            <article class="dia"><span class="dia-nombre">-- (día)</span><span class="dia-temp">☁️ --°C</span></article>
+          </div>
+        </section>
+      </main>
     </div>
+  </div>
 
-    <script src="js/menu.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/pronostico.js"></script>
 </body>
 </html>
